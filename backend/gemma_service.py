@@ -1,19 +1,22 @@
 
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 from google import genai
 
-load_dotenv()
 
-MODEL_NAME = "gemma-4-26b-a4b-it"
+BACKEND_DIR = Path(__file__).resolve().parent
+load_dotenv(BACKEND_DIR / ".env")
 
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 def get_gemma_client():
-    api_key = os.getenv("GEMMA_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
         raise RuntimeError(
-            "GEMMA_API_KEY is missing. Configure it in the backend .env file."
+            "Google API key not found. Check backend/.env."
         )
 
     return genai.Client(api_key=api_key)
@@ -33,4 +36,4 @@ def analyze_project(prompt: str) -> str:
     if not response.text:
         raise RuntimeError("Gemma returned an empty response.")
 
-    return response.text
+    return response.text.strip()

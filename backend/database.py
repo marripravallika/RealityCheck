@@ -1,4 +1,3 @@
-
 import sqlite3
 from pathlib import Path
 
@@ -22,7 +21,7 @@ def init_db():
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 description TEXT,
-                original_plan TEXT NOT NULL,
+                original_plan TEXT NOT NULL DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'active',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -75,6 +74,20 @@ def init_db():
                 FOREIGN KEY (stage_id)
                     REFERENCES stages(id)
                     ON DELETE SET NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS uploads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id INTEGER NOT NULL,
+                document_type TEXT NOT NULL,
+                file_name TEXT NOT NULL,
+                file_type TEXT,
+                file_path TEXT NOT NULL,
+                extracted_text TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (project_id)
+                    REFERENCES projects(id)
+                    ON DELETE CASCADE
             );
         """)
 
